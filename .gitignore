@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.next-production/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+.env*
+/output/
+/services/ingestion/password.txt
+/apps/web/public/data/*.json
+.ipynb_checkpoints/

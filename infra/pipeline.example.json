@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "command_config_enabled": false,
+  "state_dir": "output/pipeline",
+  "stages": {
+    "collect": {
+      "command": [],
+      "required_env": [
+        "WRMS_ID",
+        "WRMS_PASSWORD"
+      ],
+      "timeout_seconds": 1800
+    },
+    "process": {
+      "command": [
+        "{python}",
+        "services/ingestion/wrms_downloader.py",
+        "--start",
+        "2026-10",
+        "--months",
+        "1",
+        "--sources",
+        "processed-training",
+        "--timeout",
+        "300",
+        "--output",
+        "output"
+      ],
+      "timeout_seconds": 1800
+    },
+    "infer": {
+      "command": [
+        "{python}",
+        "scripts/build_dashboard_snapshot.py",
+        "--origin",
+        "latest",
+        "--output",
+        "{run_dir}/candidate.json"
+      ],
+      "timeout_seconds": 900
+    },
+    "publish": {
+      "command": [
+        "{python}",
+        "-m",
+        "services.pipeline",
+        "publish",
+        "--source",
+        "{run_dir}/candidate.json",
+        "--destination",
+        "apps/web/public/data/dashboard.json"
+      ],
+      "timeout_seconds": 30
+    }
+  },
+  "fine_tuning": {
+    "enabled": false,
+    "auto_promote": false,
+    "readiness_requirements": [
+      "versioned training data",
+      "independent holdout evaluation",
+      "approved acceptance thresholds",
+      "versioned candidate artifact",
+      "manual promotion and rollback review"
+    ]
+  }
+}

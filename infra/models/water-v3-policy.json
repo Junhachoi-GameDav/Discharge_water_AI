@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "model": "Adaptive Router V3 Holdout",
+  "policySource": "notebooks/Nomal_water/v4+v7/reservoir_v7_loaded_adaptive_router_v3_holdout_replay.ipynb",
+  "notebookSha256": "e1e9cbc33d1ffbd6919a4d12e18f921fa0d455f0ec84ac409b31f55dce5a7ed2",
+  "calibrationThrough": "2024-12-31T23:50:00+09:00",
+  "calibrationRows": 309780,
+  "routerApproved": true,
+  "selectedRouter": {
+    "dominant_hard_thr": 0.8,
+    "dominant_soft_floor": 0.35,
+    "normal_profile": "MEDIUM",
+    "down_risk_thr": 1.1,
+    "down_cap_profile": "NONE",
+    "up_hard": false
+  },
+  "benefitGroups": [
+    "NORMAL",
+    "SMALL",
+    "LARGE_UP",
+    "LARGE_DOWN",
+    "EXTREME_UP",
+    "EXTREME_DOWN"
+  ],
+  "benefitAnchorWeights": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0.75
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "spike": {
+    "localThreshold": 0.029998779296875,
+    "stepThreshold": 0.0300140380859375,
+    "returnRatio": 0.35,
+    "returnAbs": 0.02,
+    "twoPointMultiplier": 1.5
+  },
+  "provenance": "Router configuration and exact grid weights recovered from stored 2024 holdout outputs. Spike thresholds recomputed only from QC-clean 2019-2024 observations; no 2025 rows, training or new policy search.",
+  "artifactSha256": {
+    "v7_runtime_config.joblib": "df9113c79ee98ba83615515917a20d4ae5eebe9feb2e7b4bdf8da1ab89454316",
+    "v4_normal/config.json": "34762fce3effa4b34e9d985bf2b71c7c4060cf5e972c54b5d9fbbf26a71209ad",
+    "v4_normal/context_imputer.pkl": "a3655e826a007205cbc03331a05964b80a500521d17796a2b000a690c87cb3fb",
+    "v4_normal/context_scaler.pkl": "f1fca3a5bc60c50ed73d1ec46cdfd8ecd69169dedc51c2f1fcc05b25011f6a5a",
+    "v4_normal/normal_trajectory.weights.h5": "25de678d03d8765f8a24d220b9a18c20227bbc6f5b5e55b3683be5be567e1d64",
+    "v4_normal/past_imputer.pkl": "e470627af1cc2a4ef7095b21a8a9a488d730eaf3f73b3b8b1c823d4ca73d8588",
+    "v4_normal/past_scaler.pkl": "2d201022e2430d6bdf7c1ccfefaca84306f973f4e4a2a97e4470e559b1703f79",
+    "v4_normal/path_bases.npy": "416d02e228efb0e5b35cfa938177263506a9059cf9eb291b9651f729b75f5864",
+    "xgb/down_sr_bundle_v4.joblib": "0fe705a1fbd59b9969bb48c7a1b5f7f1fec2a873eb2620546b1e44b40d82d44c",
+    "xgb/hybrid_xgb_bundle_v2.joblib": "3ad63c01eb46ebafc36018ee60f6425af2e7aea2f9189dd334b56d8988d14cee"
+  }
+}

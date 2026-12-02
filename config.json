@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "server": {
+    "host": "0.0.0.0",
+    "port": 3000
+  },
+  "paths": {
+    "python": ".venv/Scripts/python.exe",
+    "output": "output",
+    "training": "output/processed_training",
+    "waterModel": "output/processed_training/v7_retrained_updated_2019_01",
+    "releaseModel": "output/processed_training/release_v3_dual_expert/models",
+    "snapshot": "apps/web/public/data/dashboard.json",
+    "credentials": "services/ingestion/password.txt"
+  },
+  "collection": {
+    "intervalMinutes": 10,
+    "wrmsUrl": "https://rawris-am.ekr.or.kr/wrms",
+    "geumriverUrl": "https://www.geumriver.go.kr",
+    "kmaForecastUrl": "https://apihub.kma.go.kr/api/typ02/openApi/VilageFcstInfoService_2.0"
+  }
+}
